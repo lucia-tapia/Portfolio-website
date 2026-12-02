@@ -1142,3 +1142,174 @@ body { background-image: none; }
   .lab__row:first-child .lab__item:first-child { margin-top: 0 !important; }
   .lab__row { margin-top: 0 !important; }
 }
+
+/* Gallery and Photography pages: small back arrow to their section, like on project pages */
+.arc__back { position: absolute; left: 0; top: -38px; font: 300 20px/1 var(--f-ui); color: var(--text); text-decoration: none; transition: transform .3s var(--ease), color .3s var(--ease); }
+.arc__back:hover { color: var(--accent); transform: translateX(-4px); }
+
+/* About · contact block: its own beige sheet that slides up over the pinned paragraphs, like the olive one after it */
+.about__hold + .about__contact { position: relative; z-index: 3; margin-top: -100vh; min-height: 100vh; display: flex; align-items: center;
+  padding-block: clamp(110px, 12vw, 150px); box-shadow: 0 -18px 40px rgba(30,24,4,.12); }
+.about__contact > .contact { width: 100%; }
+.about__contact .contact__grid { margin-inline: auto; }
+.about__contact + .about__s3 { margin-top: 0; z-index: 4; }
+@media (max-width: 900px) {
+  .about__hold + .about__contact { margin-top: 0; min-height: 0; padding-block: 80px 90px; }
+}
+/* home: small contact button under the intro line */
+.intro__cta { align-self: flex-start; margin-top: 4px; }
+@media (max-width: 860px) { .intro__cta { align-self: center; } }
+.about__contact .contact { min-height: 0; padding-top: 0; padding-bottom: 0; }
+
+/* About · contact moved to the end: a plain beige sheet after the olive one */
+.about__contact { position: relative; z-index: 4; padding-block: clamp(100px, 11vw, 140px) clamp(90px, 10vw, 130px); }
+.about__s3 + .about__contact .contact__grid { margin-inline: auto; }
+@media (max-width: 900px) { .about__contact { padding-block: 70px 80px; } }
+
+/* ---------- About: "a little more about me" (list left, three photos right) ---------- */
+.about__goal.about__more { max-width: 1040px; box-sizing: content-box; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.7fr); gap: clamp(40px, 5vw, 80px); align-items: center; text-align: left; }
+.about__more-title { margin: 0 0 26px; white-space: nowrap; font: 400 clamp(26px, 2.5vw, 36px)/1.2 var(--f-caps); text-transform: uppercase; letter-spacing: .03em; color: var(--accent); }
+.about__bullets { margin: 0; padding: 0 0 0 1.1em; list-style: disc; font: 400 clamp(17px, 1.3vw, 19px)/1.55 var(--f-body); color: var(--text); }
+.about__bullets li { margin: 0 0 .55em; padding-left: .2em; }
+.about__bullets li::marker { color: var(--accent); }
+.about__bullets li:last-child { margin-bottom: 0; }
+.about__pics { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(10px, 1.2vw, 18px); align-items: start; }
+.about__pics img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 4px; }
+.about__pics img:nth-child(2) { margin-top: clamp(24px, 3vw, 48px); }
+.about__s2 { align-items: center; padding-top: 0; }
+@media (max-width: 900px) {
+  .about__goal.about__more { grid-template-columns: 1fr; gap: 36px; }
+  .about__more-title { white-space: normal; text-align: center; }
+  .about__s2 { padding-top: 70px; }
+  .about__pics img:nth-child(2) { margin-top: 18px; }
+}
+
+/* about: a bit more breathing room on the sides of the intro */
+.about__intro { max-width: 920px; }
+/* about: photo collage (books cut-out sits on top of the nature photo) */
+.about__pics { display: block; position: relative; aspect-ratio: 1 / .54; }
+.about__pics .pic { position: absolute; display: block; height: auto; margin: 0; border-radius: 4px; object-fit: cover; }
+.about__pics img:nth-child(2) { margin-top: 0; }
+@media (max-width: 900px) {
+  .about__pics { width: 100%; max-width: 520px; margin-inline: auto; }
+  .about__pics img:nth-child(2) { margin-top: 0; }
+}
+
+/* collage positions (mirrors Lucía's mock-up) */
+.about__pics .pic--dog      { left: 0;     top: 0;     width: 20.7%; aspect-ratio: 3 / 4; z-index: 1; }
+.about__pics .pic--acuarela { left: 5.5%;  top: 38%;   width: 18.5%; aspect-ratio: 718 / 900; z-index: 2; object-fit: contain; border-radius: 0; filter: drop-shadow(0 8px 12px rgba(48,31,5,.2)); }
+.about__pics .pic--rome     { left: 23.4%; top: 26%;   width: 34.4%; aspect-ratio: 1200 / 912; z-index: 3; }
+.about__pics .pic--coffee   { left: 60.4%; top: 2%;    width: 39.6%; aspect-ratio: 900 / 1108; z-index: 3; }
+.about__pics .pic--books    { left: 42.9%; top: 50%;   width: 28.9%; aspect-ratio: 1200 / 1038; z-index: 4; object-fit: contain; border-radius: 0; filter: drop-shadow(0 10px 14px rgba(48,31,5,.22)); }
+@media (max-width: 900px) { .about__pics { max-width: 100%; } }
+
+/* about · cream sheet stays fully in view before the olive one arrives; a bit more room at the bottom */
+@media (min-width: 901px) {
+  .about__hold { height: 205vh; }
+  .about__s2 { padding-bottom: 70px; box-sizing: border-box; }
+  /* olive Experience sheet: slightly tighter top and bottom */
+  .about__s3 { min-height: 0; padding-block: clamp(90px, 9vw, 115px); }
+}
+/* about · Get in touch about 10% smaller (title, chickens, line and form) */
+@media (min-width: 961px) {
+  .about__contact .contact__grid { max-width: 900px; grid-template-columns: minmax(0, 423px) minmax(0, 360px); column-gap: clamp(45px, 5.4vw, 72px); row-gap: 23px; }
+  .about__contact .contact__title { font-size: 56px; }
+  .about__contact .contact__lead { font-size: clamp(15px, 1.2vw, 17px); }
+  .about__contact .contact__chickens { width: 387px; }
+  .about__contact .field input, .about__contact .field textarea { padding: 13px 18px; font-size: 16px; }
+  .about__contact .contact__send { transform: scale(.9); transform-origin: left center; }
+}
+
+/* work / illustration / play: title, view buttons and cards a bit closer together */
+.work__bar { margin: 4px 0 22px; }
+.work__intro { margin: 14px 0 0; max-width: 44em; font: 400 clamp(17px, 1.3vw, 19px)/1.5 var(--f-body); color: var(--text); }
+@media (max-width: 760px) { .work__bar { margin: 14px 0 22px; } }
+/* about collage: sit lower, centered on the list rather than the title */
+@media (min-width: 901px) { .about__pics { margin-top: clamp(60px, 7vw, 100px); } }
+
+/* play intro starts under the L, past the script P */
+.work__intro { margin-left: calc(clamp(34px, 3.4vw, 46px) * 2.68); margin-top: 10px; }
+
+/* project · image + text pair (Admundi problem / insight / idea) */
+.pj__row--copy { align-items: center; }
+.pj__copy { display: flex; flex-direction: column; gap: clamp(26px, 3vw, 40px); padding: clamp(10px, 2vw, 30px) var(--side, 0) clamp(10px, 2vw, 30px) clamp(10px, 3vw, 50px); }
+.pj__copy .pj__label { margin-bottom: 12px; }
+.pj__copy p, .pj__dash li { margin: 0; max-width: 34em; font: 400 clamp(13.5px, 1vw, 15px)/1.7 var(--f-ui); color: var(--text); }
+.pj__dash { list-style: none; margin: 0 0 .9em; padding: 0; }
+.pj__dash li { padding-left: 1.4em; position: relative; }
+.pj__dash li::before { content: "—"; position: absolute; left: 0; color: var(--accent); }
+/* project · how it comes to life */
+.pj__how { text-align: center; padding: clamp(60px, 7vw, 100px) var(--side, 0) clamp(40px, 5vw, 70px); }
+.pj__how-lead { margin: 14px auto 0; max-width: 34em; font: 400 clamp(13.5px, 1vw, 15px)/1.7 var(--f-ui); color: var(--text); }
+.pj__how-grid { max-width: 980px; margin: clamp(34px, 4vw, 50px) auto 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(26px, 3vw, 40px) clamp(24px, 3vw, 44px); text-align: left; }
+.pj__how-grid h3 { margin: 0 0 6px; font: 600 11px/1.4 var(--f-ui); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.pj__how-grid p { margin: 0; font: 400 clamp(13.5px, 1vw, 15px)/1.65 var(--f-ui); color: var(--text); }
+@media (max-width: 900px) { .pj__how-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 760px) { .pj__how-grid { grid-template-columns: 1fr; } .pj__copy { padding: 30px var(--side, 20px) 10px; } }
+
+/* project captions under images */
+.pj__capd { display: flex; flex-direction: column; min-width: 0; }
+.pj__capd > .pj__frame { width: 100%; }
+.pj__cap { margin: 0; padding: 10px 14px 0 2px; min-height: 2.9em; font: 400 italic clamp(12.5px, .95vw, 14px)/1.45 var(--f-body); color: var(--text); opacity: .8; }
+.pj__row--pair .pj__capd + .pj__capd .pj__cap { padding-left: 14px; }
+.pj__row--full.pj__row--capd .pj__cap { min-height: 0; padding-top: 12px; }
+.pj__cap--cover { padding-top: 12px; min-height: 0; }
+.pj__cap--cover span { opacity: .7; }
+.pj__label--sm { font-size: clamp(18px, 1.5vw, 22px); margin: 0 0 10px; }
+.pj__lead .pj__label--sm ~ .pj__label--sm { margin-top: 1.6em; }
+/* project: the idea, set large and centered */
+.pj__idea { display: block; text-align: center; padding: clamp(70px, 8vw, 120px) var(--side, 0) clamp(50px, 6vw, 90px); }
+.pj__idea-line { margin: 22px auto 0; max-width: 18em; font: 400 clamp(30px, 3.6vw, 52px)/1.18 var(--f-body); color: var(--accent); }
+.pj__idea-body { margin: clamp(28px, 3vw, 40px) auto 0; max-width: 36em; }
+.pj__idea-body p { margin: 0 0 1em; font: 400 clamp(13.5px, 1vw, 15px)/1.7 var(--f-ui); color: var(--text); }
+.pj__idea-cap { margin: 14px auto 0; font: 400 italic clamp(13px, 1vw, 15px)/1.5 var(--f-body); color: var(--text); opacity: .75; }
+.pj__sechead { display: block; text-align: center; padding: clamp(20px, 3vw, 40px) 0 clamp(10px, 1.5vw, 20px); }
+.pj__center .pj__label { margin-bottom: 18px; }
+.pj__row--copy .pj__copy .pj__dash li { margin-bottom: .55em; }
+@media (max-width: 760px) { .pj__row--pair .pj__capd + .pj__capd .pj__cap, .pj__cap { padding-left: 4px; } .pj__idea { padding-inline: var(--side); } }
+
+/* project: short opener above the problem */
+.pj__lead .pj__opener { margin-bottom: 1.9em; }
+
+/* admundi: insight sits above the idea */
+.pj__idea-pre { max-width: 36em; margin: 0 auto clamp(60px, 7vw, 100px); }
+.pj__idea-pre .pj__label { margin-bottom: 16px; }
+.pj__idea-pre p { margin: 0; font: 400 clamp(13.5px, 1vw, 15px)/1.7 var(--f-ui); color: var(--text); }
+
+/* play + illustration lists: no category line, so the year sits under the title and the description is centered on the row */
+.work__list--nocat[data-view="list"] .card__year { grid-column: 1; padding-left: 55px; }
+.work__list--nocat[data-view="list"] .card__desc { top: 50%; transform: translateY(-50%); }
+@media (max-width: 760px) { .work__list--nocat[data-view="list"] .card__desc { transform: none; } }
+
+/* adjuah: palette on the left, insight on the right, both centered */
+.adj__insight { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(36px, 5vw, 80px); max-width: 1040px; margin-inline: auto; padding: clamp(50px, 6vw, 90px) var(--side); box-sizing: border-box; }
+.adj__insight-img img { display: block; width: 100%; height: auto; }
+.adj__insight-txt { text-align: center; }
+.adj__insight-txt .pj__label { margin-bottom: 14px; }
+.adj__insight-txt .pj__body p { margin-inline: auto; }
+.adj__sketches img { width: min(72%, 890px); }
+@media (max-width: 760px) { .adj__insight { grid-template-columns: 1fr; } .adj__sketches img { width: 100%; } }
+
+/* adjuah: 'The mark' title above the labeled logo diagram */
+.adj__markhead { padding: clamp(40px, 5vw, 70px) 0 clamp(14px, 2vw, 24px); margin-bottom: 0; }
+
+/* personal brand: small title inside the social media text */
+.pj__fc-label { margin: 1.6em 0 10px; }
+
+/* personal brand: research + pillars side by side, centered */
+.pb__two { max-width: 1040px; margin-inline: auto; column-gap: clamp(40px, 6vw, 100px); text-align: center; align-items: start; padding-inline: var(--side); box-sizing: border-box; }
+.pb__two .pj__body p { margin-inline: auto; }
+/* personal brand: symbol text with the dragonfly sketches beside it */
+.pb__symbol { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(36px, 5vw, 80px); max-width: 1040px; margin-inline: auto; padding: clamp(50px, 6vw, 90px) var(--side); box-sizing: border-box; }
+.pb__symbol-txt { text-align: center; }
+.pb__symbol-txt .pj__label { margin-bottom: 14px; }
+.pb__symbol-txt .pj__body p { margin-inline: auto; }
+.pb__symbol-img img { display: block; width: 100%; max-width: 264px; height: auto; margin-inline: auto; mix-blend-mode: multiply; }
+@media (max-width: 760px) { .pb__symbol { grid-template-columns: 1fr; } }
+
+.pj__sheet .pj__row.pb__two, .pj__sheet .pj__row.pb__symbol { margin-left: auto; margin-right: auto; }
+
+/* personal brand: symbol text + sketches at the top of the palette row */
+.pb__side-symbol .pj__label { margin-bottom: 10px; }
+.pb__side-symbol img { display: block; width: min(100%, 230px); height: auto; margin-top: 18px; mix-blend-mode: multiply; }
+.pj__center + .pb__symbol { padding-top: clamp(16px, 2.4vw, 36px); }

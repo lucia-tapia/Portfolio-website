@@ -11,6 +11,15 @@
     'work.soon': 'Próximamente',
     'nav.about': 'Sobre mí',
     'nav.archive': 'Personal',
+    'nav.illustration': 'Ilustración',
+    'nav.other': 'Otros',
+    'nav.play': 'Juego',
+    'play.pageTitle': '<span class="cap">J</span>uego',
+    'intro.cta': 'Contacto',
+    'illu.pageTitle': '<span class="cap">I</span>lustración',
+    'other.pageTitle': '<span class="cap">O</span>tros',
+    'gallery.pageTitle': '<span class="cap">G</span>alería',
+    'photo.pageTitle': '<span class="cap">F</span>otografía',
     'nav.contact': 'Contacto',
     'hero.scroll': 'desliza',
     'intro.title': '<span class="ln">¡Hola! Soy <span class="name"><span class="cap">L</span>ucía</span>,</span> <span class="ln">una creativa</span> <span class="ln">afincada en <span class="name"><span class="cap">B</span>oston</span>.</span>',
@@ -30,10 +39,10 @@
     'desc.personal-brand': 'Identidad visual, Estrategia de marca y contenido',
     'desc.el-herrete': 'Identidad visual, Ilustración y motion graphics',
     'desc.adjuah': 'Concepto de identidad, Proyecto propio',
-    'desc.givenchy': 'Estudio de ilustración de moda',
-    'desc.draper': 'Cápsula de moda e ilustración',
-    'desc.eight-movements': 'Diseño e ilustración de moda',
-    'desc.admundi': 'Ideación de campaña, Estrategia, Diseño',
+    'desc.givenchy': 'Ilustración de moda',
+    'desc.draper': 'Ilustración de moda',
+    'desc.eight-movements': 'Ilustración de moda',
+    'desc.admundi': 'Ideación de campaña, Estrategia, Dirección de arte',
     'desc.plum-panda': 'Identidad visual',
     'archive.pageTitle': '<span class="cap">P</span>ersonal',
     'archive.photo': 'Fotografía',
@@ -47,9 +56,17 @@
     'about.goal1': 'Me encantaría unirme a un equipo creativo y ayudar a dar vida a ideas y briefs, mientras sigo afinando mis habilidades visuales.',
     'about.goal2': 'Para mí es muy importante el buen ambiente: me gusta trabajar con gente que se apoya y se impulsa a crecer.',
     'about.goal3': 'Ahora mismo busco puestos junior o colaboraciones en dirección de arte, branding y creación de contenido, donde pueda aprender, crear y conocer a gente a la que le apasione esto tanto como a mí ;)',
+    'about.moreTitle': '<span class="cap">U</span>n poco más sobre mí',
+    'play.intro': 'Un espacio para experimentos y proyectos paralelos.',
+    'about.m1': 'Siempre con mi perro (mi hijo)',
+    'about.m2': 'Siempre me verás haciendo demasiadas fotos espontáneas a mis amigas',
+    'about.m3': 'Intento ser fiel a las rutinas de mañanas tranquilas y a conectar con la naturaleza',
+    'about.m4': 'En Roma aprendí a apreciar la belleza y la conexión de una forma mucho más profunda, y desde entonces siento la necesidad de volver cada año',
+    'about.m5': 'Ahora mismo, pasando demasiado tiempo aprendiendo sobre psicología humana',
+    'about.m6': 'Veo <em>Dirty Dancing</em> unas cinco veces al año',
     'about.exp': 'Experiencia',
     'about.e1': 'Asistente de desarrollo de negocio · Boston',
-    'about.e2': 'Prácticas de comunicación · en remoto',
+    'about.e2': 'Prácticas de publicidad · Roma',
     'about.e3': 'Azafata de eventos · Málaga',
     'about.e4': 'Atención al cliente · Málaga',
     'about.e5': 'Prácticas de diseño web y contenido · Málaga',
@@ -246,7 +263,7 @@
     addEventListener('scroll', oliveScroll, { passive: true });
     addEventListener('resize', placeWash);
     chipsA.forEach(b => b.addEventListener('click', () => show(b.dataset.set, true)));
-    show(new URLSearchParams(location.search).get('set') === 'photography' ? 'photo' : 'illu', false);   // illustration first
+    show(sets.length === 1 ? sets[0].dataset.arc : (new URLSearchParams(location.search).get('set') === 'photography' ? 'photo' : 'illu'), false);   // a page with one set just shows it
   }
 
   /* ---------- Lookbook: pages turn like a magazine (click, drag/swipe, buttons or arrow keys) ---------- */
@@ -476,7 +493,8 @@
   document.querySelectorAll('[data-cut]').forEach(box => {
     const slides = [...box.querySelectorAll('.cut__slide')]; if (slides.length < 2) return;
     let i = 0, timer = 0;
-    const step = () => { slides[i].classList.remove('is-on'); i = (i + 1) % slides.length; slides[i].classList.add('is-on'); };
+    const capEl = box.parentElement && box.parentElement.querySelector('[data-cut-cap]');
+    const step = () => { slides[i].classList.remove('is-on'); i = (i + 1) % slides.length; slides[i].classList.add('is-on'); if (capEl && slides[i].dataset.cap) capEl.textContent = slides[i].dataset.cap; };
     const ms = +box.dataset.interval || 1600;
     slides.forEach(s => { s.loading = 'eager'; });            // so every cut is instant, nothing pops in late
     let seen = false, held = false;

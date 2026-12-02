@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <title>Play — Lucía Tapia</title>
+  <meta name="description" content="Portfolio of Lucía Tapia García, a creative based in Boston working across branding, advertising, illustration and editorial design.">
+  <link rel="preload" href="assets/fonts/zt-bros-oskon.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/aston-script.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css?v=12020900">
+</head>
+<body class="page-work page-play">
+
+  <header class="nav" data-nav>
+    <a class="nav__logo" href="index.html" aria-label="Lucía Tapia — home"><span class="logo-mark"></span></a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="work.html" data-i18n="nav.work">Work</a>
+      <a href="illustration.html" data-i18n="nav.illustration">Illustration</a>
+      <a href="play.html" data-i18n="nav.play" aria-current="page">Play</a>
+      <a href="about.html" data-i18n="nav.about">About</a>
+    </nav>
+  </header>
+
+  <main class="work wrap" id="top">
+    <header class="work__head">
+      <h1 class="work__title"><span data-i18n-html="play.pageTitle"><span class="cap">P</span>lay</span> <span class="work__count">(2)</span></h1>
+      <p class="work__intro" data-i18n="play.intro">A space for experiments and side projects.</p>
+      <div class="work__bar">
+        <div class="work__view" role="group" aria-label="View">
+          <span class="work__label" data-i18n="work.viewLabel">View</span>
+          <button type="button" class="view-btn" data-view="grid" aria-pressed="true" aria-label="Grid view">
+            <svg viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="4" height="4"/><rect x="7" y="1" width="4" height="4"/><rect x="1" y="7" width="4" height="4"/><rect x="7" y="7" width="4" height="4"/></svg>
+          </button>
+          <button type="button" class="view-btn" data-view="large" aria-pressed="false" aria-label="Large view">
+            <svg viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="4.5" height="10"/><rect x="6.5" y="1" width="4.5" height="10"/></svg>
+          </button>
+          <button type="button" class="view-btn" data-view="list" aria-pressed="false" aria-label="List view">
+            <svg viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="2" width="10" height="1.2"/><rect x="1" y="5.4" width="10" height="1.2"/><rect x="1" y="8.8" width="10" height="1.2"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <ul class="work__list work__list--nocat" data-work data-view="grid" role="list">
+        <li class="card" data-cat="campaign">
+          <a class="card__link" href="work/ai-image-generation.html">
+            <figure class="card__media"><img src="assets/img/work/ai-image-generation.webp" alt="AI Art Direction" width="1120" height="1400" loading="lazy"></figure>
+            <div class="card__cap">
+              <p class="card__title"><span class="card__num">01</span> AI Art Direction</p>
+              <p class="card__year">2026</p>
+              <p class="card__desc">AI image generation, Art direction</p>
+              <span class="card__view" aria-hidden="true">→ <span data-i18n="work.view">View</span></span>
+            </div>
+          </a>
+        </li>
+        <li class="card">
+          <a class="card__link" href="photography.html">
+            <figure class="card__media"><img src="assets/img/work/photography.webp" alt="Photography" width="1120" height="1400" loading="lazy"></figure>
+            <div class="card__cap">
+              <p class="card__title"><span class="card__num">02</span> Photography</p>
+              <p class="card__year">2026</p>
+              <p class="card__desc">Boston and Croatia</p>
+              <span class="card__view" aria-hidden="true">→ <span data-i18n="work.view">View</span></span>
+            </div>
+          </a>
+        </li>
+    </ul>
+  </main>
+
+  <footer class="footer wrap">
+    <ul class="footer__links">
+      <li><a href="mailto:luciatapiaag@gmail.com">Email</a></li>
+      <li><a href="https://www.linkedin.com/in/luc%C3%ADa-tapia-garc%C3%ADa-0a97b5249/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+      <li><a href="https://www.instagram.com/by.luciatapia/" target="_blank" rel="noopener">Instagram ↗</a></li>
+      <li>© 2026, Lucía Tapia García</li>
+    </ul>
+    <button type="button" class="to-top" data-to-top aria-label="Back to top"><span aria-hidden="true">↑</span> <span data-i18n="footer.top">top</span></button>
+  </footer>
+
+  <script src="assets/js/main.js?v=12020900"></script>
+</body>
+</html>
