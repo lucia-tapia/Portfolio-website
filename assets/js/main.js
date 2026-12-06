@@ -13,12 +13,14 @@
     'nav.archive': 'Personal',
     'nav.illustration': 'Ilustración',
     'nav.other': 'Otros',
-    'nav.play': 'Juego',
+    'nav.play': 'Personal',
+    'personal.pageTitle': '<span class="cap">P</span>ersonal',
+    'home.cta.line': '<span class="cap">V</span>en a saludar',
     'play.pageTitle': '<span class="cap">J</span>uego',
     'intro.cta': 'Contacto',
     'illu.pageTitle': '<span class="cap">I</span>lustración',
     'other.pageTitle': '<span class="cap">O</span>tros',
-    'gallery.pageTitle': '<span class="cap">G</span>alería',
+    'gallery.pageTitle': '<span class="cap">I</span>lustración',
     'photo.pageTitle': '<span class="cap">F</span>otografía',
     'nav.contact': 'Contacto',
     'hero.scroll': 'desliza',
@@ -56,14 +58,16 @@
     'about.goal1': 'Me encantaría unirme a un equipo creativo y ayudar a dar vida a ideas y briefs, mientras sigo afinando mis habilidades visuales.',
     'about.goal2': 'Para mí es muy importante el buen ambiente: me gusta trabajar con gente que se apoya y se impulsa a crecer.',
     'about.goal3': 'Ahora mismo busco puestos junior o colaboraciones en dirección de arte, branding y creación de contenido, donde pueda aprender, crear y conocer a gente a la que le apasione esto tanto como a mí ;)',
-    'about.moreTitle': '<span class="cap">U</span>n poco más sobre mí',
+    'about.moreTitle': '<span class="cap">M</span>ás sobre mí',
     'play.intro': 'Un espacio para experimentos y proyectos paralelos.',
     'about.m1': 'Siempre con mi perro (mi hijo)',
-    'about.m2': 'Siempre me verás haciendo demasiadas fotos espontáneas a mis amigas',
-    'about.m3': 'Intento ser fiel a las rutinas de mañanas tranquilas y a conectar con la naturaleza',
-    'about.m4': 'En Roma aprendí a apreciar la belleza y la conexión de una forma mucho más profunda, y desde entonces siento la necesidad de volver cada año',
-    'about.m5': 'Ahora mismo, pasando demasiado tiempo aprendiendo sobre psicología humana',
-    'about.m6': 'Veo <em>Dirty Dancing</em> unas cinco veces al año',
+    'about.m2': 'Me encanta hacer fotos espontáneas a mis amigos y mi familia',
+    'about.m3': 'En Roma aprendí a apreciar la belleza y la conexión de una forma mucho más profunda, y desde entonces siento la necesidad de volver cada año',
+    'about.m4': 'Obsesión del momento: la psicología humana',
+    'about.m5': 'Veo <em>Dirty Dancing</em> unas cinco veces al año',
+    'about.hello': '<span class="ln">¡Hola! Soy <span class="cap">L</span>ucía,</span> <span class="ln">una creativa entre</span> <span class="ln">la dirección de arte y el marketing.</span>',
+    'about.what': 'Lo que hago',
+    'about.whatList': 'Dirección de arte · Branding · Publicidad · Contenido y marketing · Ilustración',
     'about.exp': 'Experiencia',
     'about.e1': 'Asistente de desarrollo de negocio · Boston',
     'about.e2': 'Prácticas de publicidad · Roma',
@@ -131,6 +135,22 @@
     store.set('logoPlayed', '1', sessionStorage);
   }
 
+
+  /* ---------- Home: refresh always lands on the hero; logo + "scroll" glide down without touching the URL ---------- */
+  if (document.body.classList.contains('page-home')) {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    const nav0 = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    const reloaded = nav0 && nav0.type === 'reload';
+    const target = !reloaded && location.hash === '#work' ? document.querySelector('#work') : null;
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    // coming from the "Work" link on another page: open on the projects; a refresh always starts at the hero
+    if (target) requestAnimationFrame(() => target.scrollIntoView({ behavior: 'auto', block: 'start' }));
+    else window.scrollTo(0, 0);
+    document.querySelectorAll('[data-scroll-to]').forEach(a => a.addEventListener('click', e => {
+      const t = document.querySelector(a.dataset.scrollTo); if (!t) return;
+      e.preventDefault(); t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    }));
+  }
   /* ---------- Custom cursor: burgundy dot that trails softly, ring over links ---------- */
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     const dot = document.createElement('div');
@@ -183,16 +203,18 @@
     const views = [...document.querySelectorAll('[data-view]')].filter(b => b.tagName === 'BUTTON');
     const params = new URLSearchParams(location.search);
     let filter = params.get('filter') || 'all';
-    let view = ['large', 'list'].includes(params.get('view')) ? params.get('view') : 'grid';
+    const defView = list.dataset.defaultView || 'grid';
+    const isHome = document.body.classList.contains('page-home');   // home always opens side by side, even after a refresh
+    let view = !isHome && ['grid', 'large', 'list'].includes(params.get('view')) ? params.get('view') : defView;
     const apply = (push) => {
       cards.forEach(c => { c.hidden = !(filter === 'all' || c.dataset.cat === filter); });
       chips.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === filter)));
       views.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
       list.dataset.view = view;
-      if (push) {
+      if (push && !isHome) {
         const p = new URLSearchParams();
         if (filter !== 'all') p.set('filter', filter);
-        if (view !== 'grid') p.set('view', view);
+        if (view !== defView) p.set('view', view);
         history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p : '') + location.hash);
       }
     };
@@ -494,7 +516,7 @@
     const slides = [...box.querySelectorAll('.cut__slide')]; if (slides.length < 2) return;
     let i = 0, timer = 0;
     const capEl = box.parentElement && box.parentElement.querySelector('[data-cut-cap]');
-    const step = () => { slides[i].classList.remove('is-on'); i = (i + 1) % slides.length; slides[i].classList.add('is-on'); if (capEl && slides[i].dataset.cap) capEl.textContent = slides[i].dataset.cap; };
+    const step = () => { slides[i].classList.remove('is-on'); i = (i + 1) % slides.length; slides[i].classList.add('is-on'); if (capEl && slides[i].dataset.cap) { capEl.textContent = slides[i].dataset.cap; if (slides[i].dataset.capSub) { const s = document.createElement('span'); s.className = 'pj__cap-sub'; s.textContent = slides[i].dataset.capSub; capEl.append(document.createElement('br'), s); } } };
     const ms = +box.dataset.interval || 1600;
     slides.forEach(s => { s.loading = 'eager'; });            // so every cut is instant, nothing pops in late
     let seen = false, held = false;

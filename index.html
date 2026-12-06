@@ -11,16 +11,15 @@
   <link rel="preload" href="assets/fonts/zt-bros-oskon.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/aston-script.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/img/hero-bg.webp" as="image">
-  <link rel="stylesheet" href="assets/css/style.css?v=12020900">
+  <link rel="stylesheet" href="assets/css/style.css?v=12062330">
 </head>
 <body class="page-home">
 
   <header class="nav" data-nav>
     <a class="nav__logo" href="#top" aria-label="Lucía Tapia — back to top"><span class="logo-mark"></span></a>
     <nav class="nav__links" aria-label="Main">
-      <a href="work.html" data-i18n="nav.work">Work</a>
-      <a href="illustration.html" data-i18n="nav.illustration">Illustration</a>
-      <a href="play.html" data-i18n="nav.play">Play</a>
+      <a href="#work" data-scroll-to="#work" data-i18n="nav.work">Work</a>
+      <a href="personal.html" data-i18n="nav.play">Personal</a>
       <a href="about.html" data-i18n="nav.about">About</a>
     </nav>
   </header>
@@ -31,57 +30,115 @@
     <section class="hero" id="top" aria-label="Lucía Tapia">
       <div class="hero__bg"><div class="hero__sway" style="background-image:url('assets/img/hero-bg.webp')"></div></div>
       <nav class="hero__nav" aria-label="Main">
-        <a href="work.html" data-i18n="nav.work">Work</a>
-        <a href="illustration.html" data-i18n="nav.illustration">Illustration</a>
-        <a href="play.html" data-i18n="nav.play">Play</a>
+        <a href="#work" data-scroll-to="#work" data-i18n="nav.work">Work</a>
+        <a href="personal.html" data-i18n="nav.play">Personal</a>
         <a href="about.html" data-i18n="nav.about">About</a>
       </nav>
       <h1 class="hero__logo">
-        <img src="assets/img/logo-hero-wordmark-v2.png" alt="Lucía Tapia" width="1076" height="524" data-logo>
+        <a class="hero__logo-link" href="#work" data-scroll-to="#work" aria-label="Lucía Tapia — scroll down"><img src="assets/img/logo-hero-wordmark-v2.png" alt="Lucía Tapia" width="1076" height="524" data-logo></a>
       </h1>
-      <a class="hero__scroll" href="#intro"><span aria-hidden="true">↓</span> <span data-i18n="hero.scroll">scroll</span></a>
+      <a class="hero__scroll" href="#work" data-scroll-to="#work"><span aria-hidden="true">↓</span> <span data-i18n="hero.scroll">scroll</span></a>
     </section>
     <div class="seam" aria-hidden="true"></div>
     </div>
 
-    <!-- 2 · INTRO — centered container: big text top-left, small text bottom-left, photo right -->
-    <section class="intro wrap" id="intro">
-      <div class="intro__inner">
-        <div class="intro__text">
-          <p class="intro__title reveal" role="heading" aria-level="2">
-            <span data-i18n-html="intro.title"><span class="ln">Hi! I’m <span class="name"><span class="cap">L</span>ucía</span>, a</span> <span class="ln">creative currently</span> <span class="ln">based in <span class="name"><span class="cap">B</span>oston</span>.</span></span>
-          </p>
-          <p class="intro__line reveal" data-i18n="intro.line">Passionate about strategic communication and visual storytelling, my focus is on creating thoughtful, considered work, with projects spanning branding, advertising, illustration and design.</p>
-          <a class="btn intro__cta reveal" href="about.html#contact"><span data-i18n="intro.cta">Contact</span> <span aria-hidden="true">→</span></a>
+    <!-- 2 · WORK — the projects live right on the landing page -->
+    <section class="work wrap home-work" id="work">
+    <header class="work__head">
+      <h2 class="work__title"><span data-i18n-html="work.pageTitle"><span class="cap">W</span>ork</span> <span class="work__count">(6)</span></h2>
+      <div class="work__bar">
+        <div class="work__view" role="group" aria-label="View">
+          <span class="work__label" data-i18n="work.viewLabel">View</span>
+          <button type="button" class="view-btn" data-view="large" aria-pressed="true" aria-label="Large view">
+            <svg viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="4.5" height="10"/><rect x="6.5" y="1" width="4.5" height="10"/></svg>
+          </button>
+          <button type="button" class="view-btn" data-view="grid" aria-pressed="false" aria-label="Grid view">
+            <svg viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="4" height="4"/><rect x="7" y="1" width="4" height="4"/><rect x="1" y="7" width="4" height="4"/><rect x="7" y="7" width="4" height="4"/></svg>
+          </button>
+          <button type="button" class="view-btn" data-view="list" aria-pressed="false" aria-label="List view">
+            <svg viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="2" width="10" height="1.2"/><rect x="1" y="5.4" width="10" height="1.2"/><rect x="1" y="8.8" width="10" height="1.2"/></svg>
+          </button>
         </div>
-        <figure class="intro__photo reveal">
-          <img class="intro__framed" src="assets/img/portrait-framed.webp" alt="Lucía Tapia, framed in lace" width="969" height="1400" loading="lazy">
-        </figure>
       </div>
+    </header>
+
+    <ul class="work__list" data-work data-view="large" data-default-view="large" role="list">
+        <li class="card" data-cat="campaign">
+          <a class="card__link" href="work/beauty-campaign.html">
+            <figure class="card__media"><img src="assets/img/work/ai-image-generation.webp" alt="Beauty Campaign for Marea" width="1120" height="1400" loading="eager"></figure>
+            <div class="card__cap">
+              <p class="card__title"><span class="card__num">01</span> Beauty Campaign</p>
+              <p class="card__year">2026</p>
+              <p class="card__cat" data-i18n="cat.campaign">Campaign</p>
+              <p class="card__desc">Art direction, Concept</p>
+              <span class="card__view" aria-hidden="true">→ <span data-i18n="work.view">View</span></span>
+            </div>
+          </a>
+        </li>
+        <li class="card" data-cat="campaign">
+          <a class="card__link" href="work/admundi.html">
+            <figure class="card__media"><img src="assets/img/work/admundi.webp" alt="#NoEsUrgente campaign for Admundi" width="1400" height="984" loading="lazy"></figure>
+            <div class="card__cap">
+              <p class="card__title"><span class="card__num">02</span> #NoEsUrgente</p>
+              <p class="card__year">2025</p>
+              <p class="card__cat" data-i18n="cat.campaign">Campaign</p>
+              <p class="card__desc" data-i18n="desc.admundi">Campaign ideation, Strategy, Art direction</p>
+              <span class="card__view" aria-hidden="true">→ <span data-i18n="work.view">View</span></span>
+            </div>
+          </a>
+        </li>
+        <li class="card" data-cat="branding">
+          <a class="card__link" href="work/adjuah.html">
+            <figure class="card__media"><img src="assets/img/work/adjuah.webp?v=1104" alt="Chief Adjuah" width="1120" height="1400" loading="lazy"></figure>
+            <div class="card__cap">
+              <p class="card__title"><span class="card__num">03</span> Chief Adjuah</p>
+              <p class="card__year">2026</p>
+              <p class="card__cat" data-i18n="cat.branding">Branding</p>
+              <p class="card__desc" data-i18n="desc.adjuah">Identity concept, Spec work</p>
+              <span class="card__view" aria-hidden="true">→ <span data-i18n="work.view">View</span></span>
+            </div>
+          </a>
+        </li>
+        <li class="card" data-cat="branding">
+          <a class="card__link" href="work/personal-brand.html">
+            <figure class="card__media"><img src="assets/img/work/personal-brand.webp" alt="Personal Brand" width="1120" height="1400" loading="lazy"></figure>
+            <div class="card__cap">
+              <p class="card__title"><span class="card__num">04</span> Personal Brand</p>
+              <p class="card__year">2026</p>
+              <p class="card__cat" data-i18n="cat.branding">Branding</p>
+              <p class="card__desc" data-i18n="desc.personal-brand">Visual identity, Brand &amp; Content strategy</p>
+              <span class="card__view" aria-hidden="true">→ <span data-i18n="work.view">View</span></span>
+            </div>
+          </a>
+        </li>
+        <li class="card" data-cat="branding">
+          <a class="card__link" href="work/plum-panda.html">
+            <figure class="card__media"><img src="assets/img/work/plum-panda.webp" alt="Plum Panda" width="1120" height="1400" loading="lazy"></figure>
+            <div class="card__cap">
+              <p class="card__title"><span class="card__num">05</span> Plum Panda</p>
+              <p class="card__year">2026</p>
+              <p class="card__cat" data-i18n="cat.branding">Branding</p>
+              <p class="card__desc" data-i18n="desc.plum-panda">Visual identity</p>
+              <span class="card__view" aria-hidden="true">→ <span data-i18n="work.view">View</span></span>
+            </div>
+          </a>
+        </li>
+        <li class="card" data-cat="branding">
+          <a class="card__link" href="work/el-herrete.html">
+            <figure class="card__media"><img src="assets/img/work/el-herrete.webp?v=1001" alt="El Herrete" width="933" height="1400" loading="lazy"></figure>
+            <div class="card__cap">
+              <p class="card__title"><span class="card__num">06</span> El Herrete</p>
+              <p class="card__year">2025</p>
+              <p class="card__cat" data-i18n="cat.branding">Branding</p>
+              <p class="card__desc" data-i18n="desc.el-herrete">Visual identity, Illustration & Motion graphics</p>
+              <span class="card__view" aria-hidden="true">→ <span data-i18n="work.view">View</span></span>
+            </div>
+          </a>
+        </li>
+    </ul>
+      <div class="home-cta"><p class="home-cta__line" data-i18n-html="home.cta.line"><span class="cap">C</span>ome say hi</p><a class="btn" href="about.html#contact"><span data-i18n="intro.cta">Contact</span> <span aria-hidden="true">→</span></a></div>
     </section>
 
-    <!-- 3 · FEATURED WORK — continuous sideways scroll, images only -->
-    <section class="ticker" aria-labelledby="ticker-title">
-      <div class="wrap ticker__head">
-        <h2 class="ticker__title reveal" id="ticker-title" data-i18n="work.title">Featured work</h2>
-        <a class="btn reveal" href="work.html" data-i18n="work.cta">View</a>
-      </div>
-      <div class="ticker__track" data-ticker>
-        <div class="ticker__row">
-          <a class="ticker__item" href="work/plum-panda.html" aria-label="Plum Panda"><img src="assets/img/feat-1.webp" alt="" width="512" height="640"></a>
-          <a class="ticker__item" href="work/el-herrete.html" aria-label="El Herrete"><img src="assets/img/feat-2.webp" alt="" width="960" height="640"></a>
-          <a class="ticker__item" href="work/givenchy.html" aria-label="Givenchy Archives"><img src="assets/img/feat-3.webp" alt="" width="512" height="640"></a>
-          <a class="ticker__item" href="work/admundi.html" aria-label="#NoEsUrgente"><img src="assets/img/feat-4.webp" alt="" width="752" height="640"></a>
-          <a class="ticker__item" href="work/personal-brand.html" aria-label="Personal Brand"><img src="assets/img/feat-5.webp" alt="" width="512" height="640"></a>
-          <!-- repeated so the loop stays seamless on wide screens -->
-          <a class="ticker__item" href="work/plum-panda.html" tabindex="-1" aria-hidden="true"><img src="assets/img/feat-1.webp" alt="" aria-hidden="true" width="512" height="640"></a>
-          <a class="ticker__item" href="work/el-herrete.html" tabindex="-1" aria-hidden="true"><img src="assets/img/feat-2.webp" alt="" aria-hidden="true" width="960" height="640"></a>
-          <a class="ticker__item" href="work/givenchy.html" tabindex="-1" aria-hidden="true"><img src="assets/img/feat-3.webp" alt="" aria-hidden="true" width="512" height="640"></a>
-          <a class="ticker__item" href="work/admundi.html" tabindex="-1" aria-hidden="true"><img src="assets/img/feat-4.webp" alt="" aria-hidden="true" width="752" height="640"></a>
-          <a class="ticker__item" href="work/personal-brand.html" tabindex="-1" aria-hidden="true"><img src="assets/img/feat-5.webp" alt="" aria-hidden="true" width="512" height="640"></a>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="footer wrap">
@@ -96,6 +153,6 @@
     <button type="button" class="to-top" data-to-top aria-label="Back to top"><span aria-hidden="true">↑</span> <span data-i18n="footer.top">top</span></button>
   </footer>
 
-  <script src="assets/js/main.js?v=12020900"></script>
+  <script src="assets/js/main.js?v=12062330"></script>
 </body>
 </html>

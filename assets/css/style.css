@@ -254,7 +254,7 @@ html { background: var(--olive); }
 .card__cap p { margin: 0; }
 
 /* — grid view: centred 4-column editorial grid, caption below — */
-.work__list[data-view="grid"] { display: grid; grid-template-columns: repeat(4, 1fr); gap: 56px 28px; }
+.work__list[data-view="grid"] { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px 28px; }
 .work__list[data-view="grid"] .card__media { aspect-ratio: 4 / 5; }
 .work__list[data-view="grid"] .card__cap { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; padding-top: 12px; }
 .work__list[data-view="grid"] .card__title { font: 600 11px/1.35 var(--f-ui); letter-spacing: .07em; text-transform: uppercase; }
@@ -1313,3 +1313,117 @@ body { background-image: none; }
 .pb__side-symbol .pj__label { margin-bottom: 10px; }
 .pb__side-symbol img { display: block; width: min(100%, 230px); height: auto; margin-top: 18px; mix-blend-mode: multiply; }
 .pj__center + .pb__symbol { padding-top: clamp(16px, 2.4vw, 36px); }
+
+/* hero nav: bolder, bigger and easier to read over the photo */
+.hero__nav { gap: clamp(16px, 1.9vw, 28px); padding-top: 32px; }
+.hero__nav::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 150px; z-index: -1; pointer-events: none; background: linear-gradient(rgba(28, 20, 6, .38), rgba(28, 20, 6, 0)); }
+.hero__nav a { font: 600 14px/1 var(--f-ui); letter-spacing: .08em; text-shadow: 0 1px 12px rgba(20, 14, 4, .45); }
+@media (max-width: 700px) { .hero__nav { gap: 16px; padding-top: 24px; } .hero__nav a { font-size: 12px; letter-spacing: .06em; } .hero__nav::before { height: 110px; } }
+/* hero logo: click to scroll down */
+.hero__logo-link { display: block; cursor: pointer; transition: transform .6s var(--ease); }
+.hero__logo-link:hover { transform: scale(1.015); }
+.hero__logo-link:focus-visible { outline: 1px solid var(--bg); outline-offset: 10px; }
+
+/* hero scroll hint: same look as the hero nav */
+.hero__scroll { font: 600 14px/1 var(--f-ui); letter-spacing: .08em; text-shadow: 0 1px 12px rgba(20, 14, 4, .45); }
+@media (max-width: 700px) { .hero__scroll { font-size: 12px; } }
+
+/* home: work section under the hero, a little narrower than the full work page */
+.page-home .home-work { padding-top: clamp(70px, 8vw, 110px); padding-bottom: clamp(60px, 7vw, 100px); scroll-margin-top: 0; }
+.page-home .home-work .work__head, .page-home .home-work .work__list { max-width: 1040px; }
+.page-home .home-work .work__list[data-view="large"] { --g: 16px; width: auto; max-width: 1040px; margin-left: auto; margin-right: auto; }
+.page-home .home-work { padding-top: clamp(110px, 10vw, 140px); }
+/* bike rides in on the right, in the empty spot next to the last project */
+.page-home .footer .ticker__bike { left: auto; right: var(--gutter); }
+@media (max-width: 760px) { .page-home .home-work { padding-bottom: 200px; } }
+
+/* home: "Come say hi" sits just left of the bike, above the footer */
+.page-home .home-work { padding-bottom: 0; }
+.home-cta { max-width: 1040px; margin: 0 auto; box-sizing: border-box; display: flex; align-items: center; justify-content: flex-end; gap: 22px; min-height: clamp(200px, 21vw, 310px); padding-right: calc(clamp(160px, 20vw, 290px) - 40px); }
+.home-cta__line { margin: 0; font: 400 italic clamp(22px, 2vw, 30px)/1.2 var(--f-body); color: var(--accent); }
+@media (max-width: 760px) { .page-home .home-work { padding-bottom: 0; } .home-cta { flex-direction: column; align-items: flex-start; justify-content: center; gap: 14px; min-height: 200px; padding-right: 0; } }
+
+/* home CTA: brand type (Bros Oskon caps + Aston Script cap, like "Get in touch"), centered */
+.home-cta { justify-content: center; padding-right: 0; gap: 26px; }
+.home-cta__line { font: 400 clamp(24px, 2.4vw, 34px)/1.2 var(--f-caps); text-transform: uppercase; letter-spacing: .03em; color: var(--light-heading, var(--accent)); font-style: normal; }
+.home-cta__line .cap { font: 400 1.35em/0 var(--f-script); text-transform: none; letter-spacing: 0; color: var(--accent); margin-right: .02em; vertical-align: -.06em; }
+/* bike lines up with the right edge of the projects instead of the page gutter */
+.page-home .footer .ticker__bike { right: max(var(--gutter), calc((100% - 1040px) / 2)); }
+@media (max-width: 760px) { .home-cta { align-items: center; padding-right: 150px; } }
+
+/* personal: illustration (3 projects + gallery) and photography on one page */
+.personal .work__head { margin-bottom: clamp(10px, 2vw, 24px); }
+.personal__sec { max-width: 1040px; margin: 0 auto; padding-top: clamp(30px, 4vw, 56px); scroll-margin-top: 90px; }
+.personal__sec + .personal__sec { padding-top: clamp(70px, 8vw, 110px); }
+.personal__label { margin: 0 0 22px; font: 500 12px/1 var(--f-ui); letter-spacing: .16em; text-transform: uppercase; color: var(--olive); }
+.personal .work__list { max-width: none; }
+/* "door": image on the left, title + line + view on the right */
+.door { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(30px, 5vw, 80px); margin-top: clamp(50px, 6vw, 80px); color: var(--text); text-decoration: none; }
+.door__media { margin: 0; overflow: hidden; aspect-ratio: 4 / 3; background: #E9E4D6; }
+.door__media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+.door:hover .door__media img { transform: scale(1.03); }
+.door__title { margin: 0 0 10px; font: 400 clamp(26px, 2.6vw, 38px)/1.1 var(--f-caps); text-transform: uppercase; letter-spacing: .03em; color: var(--accent); }
+.door__desc { margin: 0 0 18px; font: 400 clamp(16px, 1.2vw, 18px)/1.5 var(--f-body); }
+.door__view { font: 500 11px/1 var(--f-ui); letter-spacing: .14em; text-transform: uppercase; }
+.door:hover .door__view { color: var(--accent); }
+.personal__sec > .work__list + .door { margin-top: clamp(60px, 7vw, 96px); }
+.personal__label + .door { margin-top: 0; }
+@media (max-width: 760px) { .door { grid-template-columns: 1fr; gap: 18px; } }
+
+/* about: brand ornament under the text, centered */
+.about__divider-img { display: block; width: 76px; height: auto; margin: auto auto 0; filter: brightness(0) invert(1); opacity: .85; }
+@media (max-width: 900px) { .about__divider-img { margin-top: 10px; } }
+/* personal: girl on the couch sits bottom right, on the footer line */
+.page-personal-fix {}
+.personal { padding-bottom: 0; }
+.personal__couch { display: block; width: clamp(140px, 15vw, 220px); height: auto; margin: clamp(40px, 5vw, 70px) 0 -2px auto; max-width: 1040px; }
+@media (min-width: 1041px) { .personal__couch { margin-right: calc((100% - 1040px) / 2); } }
+.personal__sec + .personal__sec { padding-top: clamp(60px, 7vw, 96px); }
+
+/* gallery title: the script G sits lower than other caps, lift it so it matches "Photography" */
+.work__title .cap--g { vertical-align: .06em; }
+/* personal: the couch rests on the green footer, tilted a little */
+.personal__couch { position: relative; z-index: 6; transform: rotate(-5deg); transform-origin: 50% 100%; margin-bottom: -10px; }
+main.personal { position: relative; z-index: 2; }
+
+/* about: "Hi! I'm Lucía" title above the first paragraph */
+.about__hello { margin: -.2em 0 26px; font: 400 clamp(24px, 2.3vw, 34px)/1.3 var(--f-caps); text-transform: uppercase; letter-spacing: .03em; color: var(--bg-2); }
+.about__hello .ln { display: block; }
+.about__hello .cap { font: 400 1.35em/0 var(--f-script); text-transform: none; letter-spacing: 0; margin-right: .02em; vertical-align: -.06em; }
+.about__text .about__hello + p { margin-top: 0; }
+@media (max-width: 900px) { .about__hello { text-align: center; } }
+.door__kicker { margin: 0 0 12px; }
+
+/* no hyphenation anywhere */
+p, li, h1, h2, h3, dd { -webkit-hyphens: manual !important; hyphens: manual !important; }
+/* about intro: paragraphs justified (no hyphens) */
+.about__text p { text-align: justify; }
+/* about: "What I do" line above Experience / Education / Tools */
+.about__what { max-width: 1040px; margin: 0 auto clamp(40px, 5vw, 64px); text-align: center; box-sizing: content-box; }
+.about__what .about__label { margin-bottom: 12px; }
+.about__what-list { margin: 0; font: 400 clamp(17px, 1.4vw, 20px)/1.5 var(--f-body); color: var(--bg-2); }
+
+/* project captions: English translation of the poster's small line */
+.pj__cap-sub { display: inline-block; margin-top: 2px; font-size: .9em; opacity: .75; }
+/* #NoEsUrgente: case study video sits inside The idea, not full width */
+.pj__idea-video { max-width: 820px; margin: 22px auto clamp(16px, 2vw, 26px); }
+.pj__idea-video .pj__frame--video { width: 100%; }
+.pj__idea-video .pj__cap { text-align: left; min-height: 0; }
+/* chief adjuah: palette + insight centered on the page */
+.pj__sheet .pj__row.adj__insight { margin-left: auto; margin-right: auto; }
+.adj__markhead + .pj__row--pair { margin-top: 0; }
+
+/* project pages: previous · all work · next */
+.pj__end.pj__pager { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; justify-items: stretch; text-align: left; max-width: 1040px; margin: 0 auto; box-sizing: border-box; }
+.pj__pg { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font: 500 12px/1.3 var(--f-ui); letter-spacing: .12em; text-transform: uppercase; transition: color .3s var(--ease); }
+.pj__pg--prev { justify-self: start; }
+.pj__pg--next { justify-self: end; text-align: right; }
+.pj__pg:hover { color: var(--accent); }
+.pj__tri { width: 7px; height: 9px; flex: none; fill: currentColor; transition: transform .3s var(--ease); }
+.pj__pg--prev:hover .pj__tri { transform: translateX(-3px); }
+.pj__pg--next:hover .pj__tri { transform: translateX(3px); }
+.pj__pg-all { justify-self: center; }
+@media (max-width: 600px) { .pj__end.pj__pager { grid-template-columns: 1fr 1fr; row-gap: 28px; } .pj__pg-all { grid-column: 1 / -1; grid-row: 1; } .pj__pg { font-size: 11px; letter-spacing: .08em; } }
+.pj__pg-arr { font: 300 20px/1 var(--f-ui); letter-spacing: 0; transition: transform .3s var(--ease); }
+.pj__pg--prev:hover .pj__pg-arr { transform: translateX(-4px); }
+.pj__pg--next:hover .pj__pg-arr { transform: translateX(4px); }
