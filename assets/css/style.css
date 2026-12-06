@@ -1463,3 +1463,13 @@ p, li, h1, h2, h3, dd { -webkit-hyphens: manual !important; hyphens: manual !imp
   li.only-phone { display: list-item !important; }
   .only-desktop { display: none !important; }
 }
+/* phones: lighter personal page + smaller project cards */
+@media (max-width: 700px) {
+  .personal .work__list .card__year { display: none !important; }
+  .personal__couch { display: none !important; }
+  .personal .work__list[data-view="grid"] { width: 86%; margin-inline: auto; }
+  .page-home .home-work .work__list[data-view="large"] { width: 86%; margin-inline: auto; }
+  .personal .work__list .card__media, .page-home .work__list[data-view="large"] .card__media { aspect-ratio: 5 / 5.6; }
+  .personal .work__list .card--gal .card__media { aspect-ratio: 4 / 3 !important; }
+}
+@media (max-width: 700px) { .personal { padding-bottom: 110px; } }
