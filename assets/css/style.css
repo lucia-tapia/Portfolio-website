@@ -1427,3 +1427,27 @@ p, li, h1, h2, h3, dd { -webkit-hyphens: manual !important; hyphens: manual !imp
 .pj__pg-arr { font: 300 20px/1 var(--f-ui); letter-spacing: 0; transition: transform .3s var(--ease); }
 .pj__pg--prev:hover .pj__pg-arr { transform: translateX(-4px); }
 .pj__pg--next:hover .pj__pg-arr { transform: translateX(4px); }
+
+/* personal: galleries as two landscape cards */
+.personal__gal[data-view="grid"] { grid-template-columns: repeat(2, 1fr); }
+.personal__gal .card__media { aspect-ratio: 4 / 3 !important; }
+#gallery { padding-top: clamp(70px, 8vw, 110px); }
+/* home CTA "top" link only shows on phones */
+.home-cta__top { display: none; }
+@media (max-width: 700px) {
+  /* home: just Contact, with "top" centered under it */
+  .home-cta { flex-direction: column; align-items: center; justify-content: flex-start; padding: 40px 0 0; min-height: 260px; gap: 18px; }
+  .home-cta__line { display: none; }
+  .home-cta__top { display: inline-block; background: none; border: 0; padding: 0; cursor: pointer; color: var(--text); font: 400 13px/1 var(--f-ui); letter-spacing: .06em; }
+  .page-home .footer .to-top { display: none; }
+  /* personal: captions sit inside the image, like the Work cards */
+  .personal .work__list[data-view="grid"] { grid-template-columns: 1fr; gap: 16px; }
+  .personal .work__list .card { position: relative; }
+  .personal .work__list .card__cap { position: absolute; inset: auto 0 0 0; padding: 60px 20px 18px; display: grid; grid-template-columns: 1fr auto; align-items: end; column-gap: 14px; row-gap: 4px; color: var(--bg-2); background: linear-gradient(transparent, rgba(30,20,6,.5)); }
+  .personal .work__list .card__title { grid-column: 1; grid-row: 1; font: 600 11px/1.4 var(--f-ui); letter-spacing: .08em; text-transform: uppercase; color: inherit; }
+  .personal .work__list .card__num { color: inherit; opacity: .7; }
+  .personal .work__list .card__year { grid-column: 2; grid-row: 1; color: inherit; font: 400 13px/1 var(--f-body); }
+  .personal .work__list .card__desc { display: block; grid-column: 1; grid-row: 2; font: 400 12px/1.4 var(--f-ui); color: inherit; }
+  .personal .work__list .card__view { display: inline; grid-column: 2; grid-row: 2; align-self: end; font: 500 11px/1 var(--f-ui); letter-spacing: .12em; text-transform: uppercase; color: inherit; }
+}
+@media (max-width: 700px) { .personal__couch { width: 110px; } }

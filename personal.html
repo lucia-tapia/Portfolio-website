@@ -10,7 +10,7 @@
   <meta name="description" content="Portfolio of Lucía Tapia García, a creative based in Boston working across branding, advertising, illustration and editorial design.">
   <link rel="preload" href="assets/fonts/zt-bros-oskon.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/aston-script.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=12062330">
+  <link rel="stylesheet" href="assets/css/style.css?v=12070000">
 </head>
 <body class="page-work page-play">
 
@@ -66,18 +66,31 @@
           </a>
         </li>
       </ul>
-      <a class="door" href="gallery.html">
-        <figure class="door__media"><img src="assets/img/arc/illu/01-s.webp" alt="Illustration of three women wrapped in blue-striped blankets" width="1120" height="1400" loading="lazy"></figure>
-        <div class="door__text"><p class="personal__label door__kicker">Gallery</p><p class="door__title">Illustration</p><p class="door__desc">Sketchbook, studies and personal pieces</p><span class="door__view">View <span aria-hidden="true">→</span></span></div>
-      </a>
     </section>
 
-    <!-- photography -->
-    <section class="personal__sec" id="photography">
-      <a class="door" href="photography.html">
-        <figure class="door__media"><img src="assets/img/arc/photo/24-s.webp" alt="Willow trees over a pond in the Boston Public Garden" width="1120" height="1400" loading="lazy"></figure>
-        <div class="door__text"><p class="personal__label door__kicker">Gallery</p><p class="door__title">Photography</p><p class="door__desc">Shot digitally on a DSLR Canon camera</p><span class="door__view">View <span aria-hidden="true">→</span></span></div>
-      </a>
+    <!-- galleries -->
+    <section class="personal__sec" id="gallery">
+      <h2 class="personal__label">Gallery</h2>
+      <ul class="work__list personal__gal" data-view="grid" role="list">
+        <li class="card">
+          <a class="card__link" href="gallery.html">
+            <figure class="card__media"><img src="assets/img/arc/illu/01-s.webp" alt="Illustration of three women wrapped in blue-striped blankets" width="1600" height="1200" loading="lazy"></figure>
+            <div class="card__cap">
+              <p class="card__title">Illustration</p>
+              <span class="card__view" aria-hidden="true">→ <span data-i18n="work.view">View</span></span>
+            </div>
+          </a>
+        </li>
+        <li class="card">
+          <a class="card__link" href="photography.html">
+            <figure class="card__media"><img src="assets/img/arc/photo/24-s.webp" alt="Willow trees over a pond in the Boston Public Garden" width="1600" height="1200" loading="lazy"></figure>
+            <div class="card__cap">
+              <p class="card__title">Photography</p>
+              <span class="card__view" aria-hidden="true">→ <span data-i18n="work.view">View</span></span>
+            </div>
+          </a>
+        </li>
+      </ul>
     </section>
     <img class="personal__couch" src="assets/img/couch.webp" alt="" width="615" height="501" loading="lazy" aria-hidden="true">
   </main>
@@ -92,6 +105,6 @@
     <button type="button" class="to-top" data-to-top aria-label="Back to top"><span aria-hidden="true">↑</span> <span data-i18n="footer.top">top</span></button>
   </footer>
 
-  <script src="assets/js/main.js?v=12062330"></script>
+  <script src="assets/js/main.js?v=12070000"></script>
 </body>
 </html>
