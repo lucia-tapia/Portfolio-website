@@ -1451,3 +1451,15 @@ p, li, h1, h2, h3, dd { -webkit-hyphens: manual !important; hyphens: manual !imp
   .personal .work__list .card__view { display: inline; grid-column: 2; grid-row: 2; align-self: end; font: 500 11px/1 var(--f-ui); letter-spacing: .12em; text-transform: uppercase; color: inherit; }
 }
 @media (max-width: 700px) { .personal__couch { width: 110px; } }
+/* gallery cards stay in full color */
+.personal__gal .card__media img { filter: none !important; }
+
+/* personal: phones show the illustration gallery first inside Illustration work, then a Photography section */
+.only-phone { display: none !important; }
+.card--gal .card__media img { filter: none !important; }
+.card--gal .card__media { aspect-ratio: 4 / 3 !important; }
+@media (max-width: 700px) {
+  .only-phone { display: block !important; }
+  li.only-phone { display: list-item !important; }
+  .only-desktop { display: none !important; }
+}
